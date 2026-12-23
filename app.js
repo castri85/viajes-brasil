@@ -52,6 +52,7 @@ let answers = online ? {} : readLocalAnswers();
 let person = '';
 let code = '';
 let statusMessage = '';
+let chartPerson = '';
 
 function readLocalAnswers() {
   try {
@@ -112,13 +113,112 @@ function renderComparison() {
   const mealOptions = meals.map(meal => [translate(meal), answer => answer.meals.includes(meal)]);
   const moments = days.flatMap(([id, label]) =>
     slots.map(slot => [`${translate(label)} · ${translate(slot)}`, answer => answer.days[id]?.includes(slot)]));
+  if (!answers[chartPerson]) chartPerson = '';
   $('#comparison').innerHTML = [
+    renderCharts(),
     compareSummary([...trips, ...mealOptions, ...moments]),
-    compareTable('Paseos', trips),
-    compareTable('Comidas', mealOptions),
-    compareTable('Momentos para compartir', moments),
+    `<details class="result-tables"><summary>${translate('Ver tablas completas')}</summary>
+      ${compareTable('Paseos', trips)}
+      ${compareTable('Comidas', mealOptions)}
+      ${compareTable('Momentos para compartir', moments)}</details>`,
     comments.length > 0 ? `<h3>${translate('Comentarios del grupo')}</h3><ul class="group-comments">${comments.join('')}</ul>` : '',
   ].join('');
+  $('#chart-person')?.addEventListener('change', event => {
+    chartPerson = event.target.value;
+    updateCharts(trips, mealOptions);
+  });
+  updateCharts(trips, mealOptions);
+}
+
+function renderCharts() {
+  const respondents = people.filter(name => answers[name]);
+  if (!respondents.length) {
+    return `<p class="chart-empty">${translate('Los gráficos aparecerán cuando alguien guarde su respuesta.')}</p>`;
+  }
+  return `<section class="results-charts" aria-label="${translate('Gráficos de resultados')}">
+    <div class="chart-toolbar">
+      <p>${translate('Toca una barra o un horario para ver quién lo eligió.')}</p>
+      <div>
+        <label for="chart-person">${translate('Filtrar por persona')}</label>
+        <select id="chart-person">
+          <option value="">${translate('Todo el grupo')}</option>
+          ${respondents.map(name => `<option value="${name}" ${chartPerson === name ? 'selected' : ''}>${name}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <div id="chart-content"></div>
+  </section>`;
+}
+
+function choiceNames(names) {
+  return names.length
+    ? new Intl.ListFormat(language).format(names)
+    : translate('Nadie marcó esta opción.');
+}
+
+function chartBars(title, rows, respondents) {
+  const ranked = rows.map(([label, matches]) => [label, respondents.filter(name => matches(answers[name]))]);
+  ranked.sort((a, b) => b[1].length - a[1].length);
+  return `<section class="chart-card">
+    <h3>${translate(title)}</h3>
+    <div class="chart-bars">${ranked.map(([label, names]) => {
+      const share = 100 * names.length / respondents.length;
+      return `<details class="chart-bar">
+        <summary>
+          <span class="chart-bar-label">${esc(label)}</span>
+          <strong class="chart-count">${names.length}/${respondents.length}</strong>
+          <span class="chart-track" aria-hidden="true"><span style="width:${share}%"></span></span>
+        </summary>
+        <p>${esc(choiceNames(names))}</p>
+      </details>`;
+    }).join('')}</div>
+  </section>`;
+}
+
+function availabilityChart(respondents) {
+  const cells = days.map(([id, label]) => `<tr>
+    <th scope="row">${esc(translate(label))}</th>
+    ${slots.map(slot => {
+      const names = respondents.filter(name => answers[name].days[id]?.includes(slot));
+      const count = `${names.length}/${respondents.length}`;
+      const slotLabel = `${translate(label)} · ${translate(slot)}`;
+      return `<td><button class="heat-cell" type="button" data-level="${Math.ceil(4 * names.length / respondents.length)}"
+        data-slot="${esc(slotLabel)}" data-names="${esc(choiceNames(names))}"
+        aria-label="${esc(`${slotLabel}: ${count}`)}" aria-pressed="false">${count}</button></td>`;
+    }).join('')}
+  </tr>`).join('');
+
+  return `<section class="chart-card chart-availability">
+    <h3>${translate('Disponibilidad del grupo')}</h3>
+    <p>${translate('El color más intenso indica más personas disponibles.')}</p>
+    <div class="chart-heatmap-scroll">
+      <table class="chart-heatmap" aria-label="${translate('Disponibilidad del grupo')}">
+        <thead><tr><th scope="col">${translate('Día')}</th>
+          ${slots.map(slot => `<th scope="col">${translate(slot)}</th>`).join('')}</tr></thead>
+        <tbody>${cells}</tbody>
+      </table>
+    </div>
+    <p class="chart-slot-details" role="status">${translate('Elige un horario para ver los nombres.')}</p>
+  </section>`;
+}
+
+function updateCharts(trips, mealOptions) {
+  const content = $('#chart-content');
+  if (!content) return;
+  const respondents = chartPerson ? [chartPerson] : people.filter(name => answers[name]);
+  content.innerHTML = [
+    chartBars('Paseos', trips, respondents),
+    chartBars('Comidas', mealOptions, respondents),
+    availabilityChart(respondents),
+  ].join('');
+
+  content.querySelector('.chart-heatmap').addEventListener('click', event => {
+    const cell = event.target.closest('.heat-cell');
+    if (!cell) return;
+    content.querySelector('.heat-cell[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+    cell.setAttribute('aria-pressed', 'true');
+    content.querySelector('.chart-slot-details').textContent = `${cell.dataset.slot} · ${cell.dataset.names}`;
+  });
 }
 
 function compareSummary(options) {

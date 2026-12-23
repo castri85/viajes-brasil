@@ -131,6 +131,17 @@ Paradas posibles. Confirma las paradas y el orden con el operador.|Paradas poss�
 El mapa no está disponible en este momento.|O mapa não está disponível no momento.|The map is currently unavailable.
 Tramo en barco|Trecho de barco|Boat segment
 Recorrido a pie|Percurso a pé|Walking route
+Ver tablas completas|Ver tabelas completas|View full tables
+Los gráficos aparecerán cuando alguien guarde su respuesta.|Os gráficos aparecerão quando alguém salvar sua resposta.|Charts will appear once someone saves their answers.
+Gráficos de resultados|Gráficos de resultados|Results charts
+Toca una barra o un horario para ver quién lo eligió.|Toque em uma barra ou horário para ver quem o escolheu.|Select a bar or time slot to see who chose it.
+Filtrar por persona|Filtrar por pessoa|Filter by person
+Todo el grupo|Todo o grupo|Whole group
+Nadie marcó esta opción.|Ninguém marcou esta opção.|No one selected this option.
+Disponibilidad del grupo|Disponibilidade do grupo|Group availability
+El color más intenso indica más personas disponibles.|A cor mais intensa indica que mais pessoas estão disponíveis.|Darker colors mean more people are available.
+Día|Dia|Day
+Elige un horario para ver los nombres.|Escolha um horário para ver os nomes.|Choose a time slot to see the names.
 `;
 
 const languages = ['es', 'pt-BR', 'en'];
