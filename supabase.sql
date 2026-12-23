@@ -66,7 +66,7 @@ begin
       raise invalid_parameter_value using message = 'Invalid travel response';
     end if;
 
-    if not ('["abraao","lopes","abraaozinho","azul","meia","barco"]'::jsonb @> (p_answer->'trips'))
+    if not ('["abraao","lopes","abraaozinho","azul","meia","barco","mirante","feiticeira","acaia","paradisiacas"]'::jsonb @> (p_answer->'trips'))
       or not ('["Cocinar juntos","Restaurante juntos","Desayunar juntos","Picnic o comida para llevar","Cada quien a su ritmo"]'::jsonb @> (p_answer->'meals'))
       or exists (
         select 1 from pg_catalog.jsonb_each(p_answer->'days') as day(slot_day, moments)

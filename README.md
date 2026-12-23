@@ -26,3 +26,5 @@ Los recorridos son propuestas orientativas; confirma clima, senderos, horarios, 
 
 
 Los mapas usan teselas de [OpenStreetMap](https://www.openstreetmap.org/copyright). Los trazados a pie se derivaron de su red de senderos (T1, T10, T11 y Trilha Abraãozinho) y el tramo en barco a Pouso de su ruta de ferri cartografiada. Los datos derivados se atribuyen a los colaboradores de OpenStreetMap y están disponibles en `map-data.js` bajo ODbL. Los paseos en barco que dependen del operador muestran solo paradas probables. Consulta también las referencias de cada paseo.
+
+Fotos de los nuevos paseos: [Cachoeira da Feiticeira](https://commons.wikimedia.org/wiki/File:Cachoeira_da_Feiticeira_-_Ilha_Grande.JPG), Misstetei, CC BY-SA 3.0; [Ilhas Botinas](https://commons.wikimedia.org/wiki/File:Ilha_Botinas_(32200318795).jpg), Diogo Rodrigues Gonçalves, CC BY 2.0. Las fotos se muestran recortadas en las tarjetas. La foto de Lagoa Azul ilustra una parada del paseo de la gruta.

@@ -142,6 +142,12 @@ Disponibilidad del grupo|Disponibilidade do grupo|Group availability
 El color más intenso indica más personas disponibles.|A cor mais intensa indica que mais pessoas estão disponíveis.|Darker colors mean more people are available.
 Día|Dia|Day
 Elige un horario para ver los nombres.|Escolha um horário para ver os nomes.|Choose a time slot to see the names.
+Una caminata corta desde Abraão para ver la ensenada desde el mirador.|Uma caminhada curta desde o Abraão para ver a enseada do mirante.|A short walk from Abraão to a viewpoint overlooking the bay.
+Una caminata por la selva hasta la cascada, con subidas y una bajada pronunciada.|Uma trilha pela mata até a cachoeira, com subidas e uma descida íngreme.|A forest hike to the waterfall, with uphill stretches and a steep descent.
+Gruta do Acaiá en lancha|Gruta do Acaiá de lancha|Gruta do Acaiá by speedboat
+Un paseo con paradas en las lagunas y en la gruta. El acceso a la gruta es estrecho y se cobra aparte. La foto muestra Lagoa Azul.|Um passeio com paradas nas lagoas e na gruta. O acesso à gruta é estreito e a entrada é cobrada à parte. A foto mostra a Lagoa Azul.|A boat tour with lagoon and cave stops. The cave entrance is narrow and admission costs extra. The photo shows Lagoa Azul.
+Un paseo de lancha por la bahía de Angra, con paradas para nadar y hacer snorkel.|Um passeio de lancha pela baía de Angra, com paradas para nadar e mergulhar com snorkel.|A speedboat tour of Angra Bay with stops for swimming and snorkeling.
+Desde Abraão · confirma el itinerario y el precio con el operador|Saída do Abraão · confirme o roteiro e o preço com a operadora|From Abraão · confirm the itinerary and price with the operator
 `;
 
 const languages = ['es', 'pt-BR', 'en'];

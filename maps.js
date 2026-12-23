@@ -6,6 +6,22 @@ const overviewPlaces = [
 ];
 
 const mapPlans = {
+  mirante: {
+    stops: ['Vila do Abraão', 'Mirante da Praia Preta'],
+    tracks: [['mirante', walkColor]],
+  },
+  feiticeira: {
+    stops: ['Vila do Abraão', 'Aqueduto', 'Cachoeira da Feiticeira'],
+    tracks: [['feiticeira', walkColor]],
+  },
+  acaia: {
+    stops: ['Vila do Abraão', 'Lagoa Azul', 'Lagoa Verde', 'Gruta do Acaiá'],
+    tracks: [],
+  },
+  paradisiacas: {
+    stops: ['Vila do Abraão', 'Ilha de Cataguases', 'Ilhas Botinas'],
+    tracks: [],
+  },
   abraao: {
     stops: ['Vila do Abraão', 'Praia Preta', 'Aqueduto', 'Poção', 'Vila do Abraão'],
     tracks: [['abraao', walkColor]],
