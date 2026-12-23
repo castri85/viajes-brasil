@@ -13,6 +13,20 @@ create table if not exists ilha_grande_private.profiles (
 alter table ilha_grande_private.profiles enable row level security;
 revoke all on ilha_grande_private.profiles from public, anon, authenticated;
 
+create table if not exists ilha_grande_private.group_access (
+  singleton boolean primary key default true check (singleton),
+  access_code text not null default pg_catalog.substr(
+    pg_catalog.replace(pg_catalog.gen_random_uuid()::text, '-', ''), 1, 16
+  )
+);
+
+alter table ilha_grande_private.group_access enable row level security;
+revoke all on ilha_grande_private.group_access from public, anon, authenticated;
+
+insert into ilha_grande_private.group_access (singleton)
+values (true)
+on conflict (singleton) do nothing;
+
 insert into ilha_grande_private.profiles (name)
 values ('Lara'), ('Tainá'), ('Du'), ('Sergio')
 on conflict (name) do nothing;
@@ -27,10 +41,16 @@ set search_path = ''
 as $$
 declare
   group_answers jsonb;
+  has_group_access boolean;
 begin
+  select exists (
+    select 1 from ilha_grande_private.group_access
+    where access_code = pg_catalog.lower(pg_catalog.btrim(p_code))
+  ) into has_group_access;
+
   if not exists (
     select 1 from ilha_grande_private.profiles
-    where name = p_person and access_code::text = p_code
+    where name = p_person and (has_group_access or access_code::text = p_code)
   ) then
     raise insufficient_privilege using message = 'Invalid travel profile code';
   end if;
@@ -63,7 +83,7 @@ begin
       'trips', p_answer->'trips', 'meals', p_answer->'meals',
       'days', p_answer->'days', 'notes', p_answer->'notes'
     ), changed_at = pg_catalog.now()
-    where name = p_person and access_code::text = p_code;
+    where name = p_person and (has_group_access or access_code::text = p_code);
 
     if not found then
       raise insufficient_privilege using message = 'Invalid travel profile code';

@@ -1,8 +1,8 @@
 const photo=(name)=>`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(name)}?width=900`;
 const plans=[
-{id:'abraao',name:'Circuito de Abraão',type:'gratis',tag:'A PIE · GRATIS',image:photo('IlhaGrande-Abraao3.jpg'),desc:'Una caminata entre historia, bosque y pequeñas playas cerca de la villa.',route:'Vila do Abraão → Praia Preta → Aqueduto → Poção → Abraão (T01)',source:'https://www.ilhagrande.com.br/atrativos/atividades/trilhas-da-ilha-grande/trilha-t01-circuito-na-vila-do-abraao/',map:'https://www.openstreetmap.org/search?query=Aqueduto%20Vila%20do%20Abra%C3%A3o%20Ilha%20Grande'},
-{id:'lopes',name:'Lopes Mendes',type:'gratis',tag:'A PIE · GRATIS',image:photo('Lopesmendes.jpg'),desc:'Una playa de arena blanca que recompensa una caminata larga entre la selva y el mar.',route:'Abraão → Palmas → Mangues → Pouso → Lopes Mendes (T10 + T11)',source:'https://www.ilhagrande.com.br/atrativos/atividades/trilhas-da-ilha-grande/trilha-t10-abraao-pouso/',map:'https://www.ilhagrande.com.br/maps/atividades/mapa-caminhadas-trilhas-A4.pdf'},
-{id:'abraaozinho',name:'Abraãozinho',type:'gratis',tag:'A PIE · GRATIS',image:photo('IlhaGrande-Abraao3.jpg'),desc:'Un paseo tranquilo por la costa para descubrir pequeñas playas y aguas calmadas.',route:'Abraão → Praia da Júlia → Praia da Crena → Abraãozinho',source:'https://www.ilhagrande.com.br/atrativos/atividades/trilhas-da-ilha-grande/trilha-t01-circuito-na-vila-do-abraao/',map:'https://www.openstreetmap.org/search?query=Praia%20do%20Abra%C3%A3ozinho%20Ilha%20Grande'},
+{id:'abraao',name:'Circuito de Abraão',type:'gratis',tag:'A PIE · GRATIS',image:photo('IlhaGrande-Abraao3.jpg'),desc:'Una caminata entre historia, bosque y pequeñas playas cerca de la villa.',route:'Vila do Abraão → Praia Preta → Aqueduto → Poção → Abraão (T01)',source:'https://www.ilhagrande.com.br/atrativos/atividades/trilhas-da-ilha-grande/trilha-t01-circuito-na-vila-do-abraao/'},
+{id:'lopes',name:'Lopes Mendes',type:'gratis',tag:'A PIE · GRATIS',image:photo('Lopesmendes.jpg'),desc:'Una playa de arena blanca que recompensa una caminata larga entre la selva y el mar.',route:'Abraão → Palmas → Mangues → Pouso → Lopes Mendes (T10 + T11)',source:'https://www.ilhagrande.com.br/atrativos/atividades/trilhas-da-ilha-grande/trilha-t10-abraao-pouso/'},
+{id:'abraaozinho',name:'Abraãozinho',type:'gratis',tag:'A PIE · GRATIS',image:photo('IlhaGrande-Abraao3.jpg'),desc:'Un paseo tranquilo por la costa para descubrir pequeñas playas y aguas calmadas.',route:'Abraão → Praia da Júlia → Praia da Crena → Abraãozinho',source:'https://www.ilhagrande.com.br/atrativos/atividades/trilhas-da-ilha-grande/trilha-t01-circuito-na-vila-do-abraao/'},
 {id:'azul',name:'Lagoa Azul',type:'pago',tag:'EN BARCO · PAGO',image:photo('Lagoa Azul, Ilha Grande.jpg'),desc:'Agua clara, snorkel y paradas en la costa. Los recorridos dependen del operador.',route:'Desde Abraão · aproximadamente 4–5 horas · precio a consultar',source:'https://www.ilhagrande.com.br/atrativos/passeios/lagoa-azul-partindo-de-abraao/'},
 {id:'meia',name:'Media vuelta a la isla',type:'pago',tag:'EN BARCO · PAGO',image:photo('Lagoa Azul e Barco.jpg'),desc:'Un día para descubrir lagunas, playas y rincones de la costa en lancha.',route:'Desde Abraão · aproximadamente 6–7 horas · precio a consultar',source:'https://www.ilhagrande.com.br/atrativos/passeios/passeios-nauticos-em-abraao/'},
 {id:'barco',name:'Lopes Mendes en barco',type:'pago',tag:'BARCO + CAMINATA · PAGO',image:photo('IlhaGrande-LopesMendes1.jpg'),desc:'Una alternativa para llegar en barco a Pouso y terminar el camino a pie.',route:'Abraão → Pouso en barco → Lopes Mendes por T11 · precio a consultar',source:'https://www.ilhagrande.com.br/atrativos/atividades/trilhas-da-ilha-grande/trilha-t10-abraao-pouso/'}
@@ -11,7 +11,10 @@ const meals=['Cocinar juntos','Restaurante juntos','Desayunar juntos','Picnic o 
 const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function renderCards(filter = 'todos') {
   const cards = plans.filter(plan => filter === 'todos' || plan.type === filter);
-  $('#cards').innerHTML = cards.map(plan => `<article class="plan-card">
+  const container = $('#cards');
+  const opened = new Set([...container.querySelectorAll('.route-details[open]')].map(panel => panel.dataset.route));
+  clearPlanMaps(container);
+  container.innerHTML = cards.map(plan => `<article class="plan-card">
     <div class="card-image" style="background-image:url('${plan.image}')" role="img"
       aria-label="${esc(translate('Imagen de {place}', { place: translate(plan.name) }))}">
       <span class="badge">${esc(translate(plan.tag))}</span>
@@ -21,10 +24,14 @@ function renderCards(filter = 'todos') {
       <div class="route"><b>${translate(plan.type === 'gratis' ? 'Ruta orientativa' : 'Detalles')}</b>${esc(translate(plan.route))}</div>
       <div class="card-links">
         <a href="${plan.source}" target="_blank" rel="noopener noreferrer">${translate('Más información ↗')}</a>
-        ${plan.map ? `<a href="${plan.map}" target="_blank" rel="noopener noreferrer">${translate('Ver mapa ↗')}</a>` : ''}
       </div>
+      ${routeDetails(plan)}
     </div>
   </article>`).join('');
+  container.querySelectorAll('.route-details').forEach(panel => {
+    if (opened.has(panel.dataset.route)) panel.open = true;
+  });
+  connectPlanMaps(container);
 }
 const filters = document.querySelectorAll('[data-filter]');
 filters.forEach(button => button.addEventListener('click', () => {
@@ -93,7 +100,7 @@ function compareTable(title, rows) {
 function renderComparison() {
   $('#refresh').hidden = !online || !code;
   $('#comparison-note').textContent = translate(online
-    ? (code ? 'Compara las respuestas guardadas por los cuatro.' : 'Elige tu perfil e introduce tu código para ver las respuestas.')
+    ? (code ? 'Compara las respuestas guardadas por los cuatro.' : 'Elige tu perfil e introduce el código del grupo para ver las respuestas.')
     : 'Respuestas de este navegador. El guardado compartido está pendiente de activar.');
   if (online && !code) {
     $('#comparison').replaceChildren();
@@ -247,6 +254,8 @@ function renderLanguage() {
   });
   showStatus(statusMessage);
   renderCards($('[data-filter].active').dataset.filter);
+  setupOverview(plans);
+  showOverview();
   renderComparison();
 }
 

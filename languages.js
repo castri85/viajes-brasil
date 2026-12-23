@@ -42,7 +42,7 @@ TU ENCUESTA|SUA PESQUISA|YOUR SURVEY
 Hagamos planes|Vamos planejar|Let's make plans
 ¿Quién está respondiendo?|Quem está respondendo?|Who's answering?
 Selecciona tu nombre|Selecione seu nome|Select your name
-Código personal|Código pessoal|Personal code
+Código del grupo|Código do grupo|Group code
 Entrar|Entrar|Sign in
 ¿Qué paseos te interesan?|Quais passeios interessam a você?|Which activities are you interested in?
 Selecciona todos los que quieras.|Selecione quantos quiser.|Choose as many as you like.
@@ -103,7 +103,7 @@ Sí|Sim|Yes
 No marcó|Não marcou|Not selected
 Opción|Opção|Option
 Compara las respuestas guardadas por los cuatro.|Compare as respostas salvas pelo grupo.|Compare the group's saved answers.
-Elige tu perfil e introduce tu código para ver las respuestas.|Escolha seu perfil e digite seu código para ver as respostas.|Choose your profile and enter your code to see answers.
+Elige tu perfil e introduce el código del grupo para ver las respuestas.|Escolha seu perfil e digite o código do grupo para ver as respostas.|Choose your profile and enter the group code to see answers.
 Respuestas de este navegador. El guardado compartido está pendiente de activar.|Respostas salvas neste navegador. O modo compartilhado ainda não foi ativado.|Answers from this browser. Shared saving is not active.
 Momentos para compartir|Horários para estarmos juntos|Times to get together
 Comentarios del grupo|Comentários do grupo|Group comments
@@ -121,6 +121,16 @@ Guardando la respuesta…|Salvando a resposta…|Saving your answers…
 Tu respuesta ya está visible para el grupo.|Sua resposta já está visível para o grupo.|The group can now see your answers.
 Respuesta guardada en este navegador.|Resposta salva neste navegador.|Answers saved in this browser.
 Respuestas del grupo actualizadas.|Respostas do grupo atualizadas.|Group answers updated.
+Mapa del plan|Mapa do passeio|Activity map
+Mapa general de Ilha Grande|Mapa geral da Ilha Grande|Ilha Grande overview map
+Mapa de {place}|Mapa de {place}|Map of {place}
+Selecciona una ruta o explora la isla|Selecione uma rota ou explore a ilha|Choose a route or explore the island
+Lugares de Ilha Grande|Lugares da Ilha Grande|Places on Ilha Grande
+Trazado orientativo. Sigue la señalización local.|Traçado aproximado. Siga a sinalização local.|Approximate route. Follow local trail signs.
+Paradas posibles. Confirma las paradas y el orden con el operador.|Paradas possíveis. Confirme as paradas e a ordem com a operadora.|Possible stops. Check the stops and their order with the operator.
+El mapa no está disponible en este momento.|O mapa não está disponível no momento.|The map is currently unavailable.
+Tramo en barco|Trecho de barco|Boat segment
+Recorrido a pie|Percurso a pé|Walking route
 `;
 
 const languages = ['es', 'pt-BR', 'en'];
