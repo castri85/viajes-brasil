@@ -1,0 +1,262 @@
+const photo=(name)=>`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(name)}?width=900`;
+const plans=[
+{id:'abraao',name:'Circuito de Abraão',type:'gratis',tag:'A PIE · GRATIS',image:photo('IlhaGrande-Abraao3.jpg'),desc:'Una caminata entre historia, bosque y pequeñas playas cerca de la villa.',route:'Vila do Abraão → Praia Preta → Aqueduto → Poção → Abraão (T01)',source:'https://www.ilhagrande.com.br/atrativos/atividades/trilhas-da-ilha-grande/trilha-t01-circuito-na-vila-do-abraao/',map:'https://www.openstreetmap.org/search?query=Aqueduto%20Vila%20do%20Abra%C3%A3o%20Ilha%20Grande'},
+{id:'lopes',name:'Lopes Mendes',type:'gratis',tag:'A PIE · GRATIS',image:photo('Lopesmendes.jpg'),desc:'Una playa de arena blanca que recompensa una caminata larga entre la selva y el mar.',route:'Abraão → Palmas → Mangues → Pouso → Lopes Mendes (T10 + T11)',source:'https://www.ilhagrande.com.br/atrativos/atividades/trilhas-da-ilha-grande/trilha-t10-abraao-pouso/',map:'https://www.ilhagrande.com.br/maps/atividades/mapa-caminhadas-trilhas-A4.pdf'},
+{id:'abraaozinho',name:'Abraãozinho',type:'gratis',tag:'A PIE · GRATIS',image:photo('IlhaGrande-Abraao3.jpg'),desc:'Un paseo tranquilo por la costa para descubrir pequeñas playas y aguas calmadas.',route:'Abraão → Praia da Júlia → Praia da Crena → Abraãozinho',source:'https://www.ilhagrande.com.br/atrativos/atividades/trilhas-da-ilha-grande/trilha-t01-circuito-na-vila-do-abraao/',map:'https://www.openstreetmap.org/search?query=Praia%20do%20Abra%C3%A3ozinho%20Ilha%20Grande'},
+{id:'azul',name:'Lagoa Azul',type:'pago',tag:'EN BARCO · PAGO',image:photo('Lagoa Azul, Ilha Grande.jpg'),desc:'Agua clara, snorkel y paradas en la costa. Los recorridos dependen del operador.',route:'Desde Abraão · aproximadamente 4–5 horas · precio a consultar',source:'https://www.ilhagrande.com.br/atrativos/passeios/lagoa-azul-partindo-de-abraao/'},
+{id:'meia',name:'Media vuelta a la isla',type:'pago',tag:'EN BARCO · PAGO',image:photo('Lagoa Azul e Barco.jpg'),desc:'Un día para descubrir lagunas, playas y rincones de la costa en lancha.',route:'Desde Abraão · aproximadamente 6–7 horas · precio a consultar',source:'https://www.ilhagrande.com.br/atrativos/passeios/passeios-nauticos-em-abraao/'},
+{id:'barco',name:'Lopes Mendes en barco',type:'pago',tag:'BARCO + CAMINATA · PAGO',image:photo('IlhaGrande-LopesMendes1.jpg'),desc:'Una alternativa para llegar en barco a Pouso y terminar el camino a pie.',route:'Abraão → Pouso en barco → Lopes Mendes por T11 · precio a consultar',source:'https://www.ilhagrande.com.br/atrativos/atividades/trilhas-da-ilha-grande/trilha-t10-abraao-pouso/'}
+];
+const meals=['Cocinar juntos','Restaurante juntos','Desayunar juntos','Picnic o comida para llevar','Cada quien a su ritmo'];
+const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderCards(filter = 'todos') {
+  const cards = plans.filter(plan => filter === 'todos' || plan.type === filter);
+  $('#cards').innerHTML = cards.map(plan => `<article class="plan-card">
+    <div class="card-image" style="background-image:url('${plan.image}')" role="img"
+      aria-label="${esc(translate('Imagen de {place}', { place: translate(plan.name) }))}">
+      <span class="badge">${esc(translate(plan.tag))}</span>
+    </div>
+    <div class="card-body">
+      <h3>${esc(translate(plan.name))}</h3><p>${esc(translate(plan.desc))}</p>
+      <div class="route"><b>${translate(plan.type === 'gratis' ? 'Ruta orientativa' : 'Detalles')}</b>${esc(translate(plan.route))}</div>
+      <div class="card-links">
+        <a href="${plan.source}" target="_blank" rel="noopener noreferrer">${translate('Más información ↗')}</a>
+        ${plan.map ? `<a href="${plan.map}" target="_blank" rel="noopener noreferrer">${translate('Ver mapa ↗')}</a>` : ''}
+      </div>
+    </div>
+  </article>`).join('');
+}
+const filters = document.querySelectorAll('[data-filter]');
+filters.forEach(button => button.addEventListener('click', () => {
+  filters.forEach(filter => filter.classList.toggle('active', filter === button));
+  renderCards(button.dataset.filter);
+}));
+
+const people = ['Lara', 'Tainá', 'Du', 'Sergio'];
+const slots = ['Mañana', 'Almuerzo', 'Tarde', 'Cena'];
+const days = [
+  ['29', '29 · Llegada'], ['30', '30'], ['31', '31'],
+  ['01', '1'], ['02', '2'], ['03', '3 · Salida'],
+];
+const storageKey = 'ilha-grande-respuestas-v2';
+const config = window.tripConfig;
+const online = Boolean(config?.supabaseUrl && config?.publishableKey);
+let answers = online ? {} : readLocalAnswers();
+let person = '';
+let code = '';
+let statusMessage = '';
+
+function readLocalAnswers() {
+  try {
+    const stored = localStorage.getItem(storageKey);
+    if (stored) return JSON.parse(stored);
+    const legacy = JSON.parse(localStorage.getItem('ilha-grande-respuestas-v1') || '{}');
+    // The previous calendar allowed arbitrary dates, so keep those records in its original storage.
+    return Object.fromEntries(people.filter(name => legacy[name]).map(name => [
+      name, { ...legacy[name], days: {} },
+    ]));
+  } catch {
+    return {};
+  }
+}
+
+function choices(items, selected, kind) {
+  return items.map(([value, label]) => `<label class="choice">
+    <input type="checkbox" name="${kind}" value="${esc(value)}" ${selected.includes(value) ? 'checked' : ''}>
+    <span data-label="${esc(label)}">${esc(translate(label))}</span></label>`).join('');
+}
+
+function openSurvey() {
+  const draft = answers[person] ?? { trips: [], meals: [], days: {}, notes: '' };
+  $('#trip-choices').innerHTML = choices(plans.map(plan => [plan.id, plan.name]), draft.trips, 'trips');
+  $('#meal-choices').innerHTML = choices(meals.map(meal => [meal, meal]), draft.meals, 'meals');
+  $('#days').innerHTML = days.map(([id, label]) => `<fieldset class="day">
+    <legend class="day-head" data-label="${esc(label)}">${esc(translate(label))}</legend>
+    <div class="choices">${choices(slots.map(slot => [slot, slot]), draft.days[id] ?? [], 'day-' + id)}</div>
+  </fieldset>`).join('');
+  $('#notes').value = draft.notes;
+  $('#access').hidden = true;
+  $('#questions').hidden = false;
+}
+
+function compareTable(title, rows) {
+  const columns = people.map(name => `<th scope="col">${name}${answers[name] ? '' : `<small>${translate('Pendiente')}</small>`}</th>`);
+  const body = rows.map(([label, matches]) => `<tr><th scope="row">${esc(label)}</th>${people.map(name => {
+    if (!answers[name]) return `<td class="pending" aria-label="${translate('Sin respuesta')}">—</td>`;
+    return matches(answers[name]) ? `<td class="yes">${translate('Sí')}</td>` : `<td>${translate('No marcó')}</td>`;
+  }).join('')}</tr>`);
+  return `<div class="compare-scroll"><table class="compare-table"><caption>${translate(title)}</caption>
+    <thead><tr><th scope="col">${translate('Opción')}</th>${columns.join('')}</tr></thead>
+    <tbody>${body.join('')}</tbody></table></div>`;
+}
+
+function renderComparison() {
+  $('#refresh').hidden = !online || !code;
+  $('#comparison-note').textContent = translate(online
+    ? (code ? 'Compara las respuestas guardadas por los cuatro.' : 'Elige tu perfil e introduce tu código para ver las respuestas.')
+    : 'Respuestas de este navegador. El guardado compartido está pendiente de activar.');
+  if (online && !code) {
+    $('#comparison').replaceChildren();
+    return;
+  }
+  const comments = people.filter(name => answers[name]?.notes?.trim()).map(name =>
+    `<li><strong>${name}</strong> · ${esc(answers[name].notes)}</li>`);
+  const trips = plans.map(plan => [translate(plan.name), answer => answer.trips.includes(plan.id)]);
+  const mealOptions = meals.map(meal => [translate(meal), answer => answer.meals.includes(meal)]);
+  const moments = days.flatMap(([id, label]) =>
+    slots.map(slot => [`${translate(label)} · ${translate(slot)}`, answer => answer.days[id]?.includes(slot)]));
+  $('#comparison').innerHTML = [
+    compareSummary([...trips, ...mealOptions, ...moments]),
+    compareTable('Paseos', trips),
+    compareTable('Comidas', mealOptions),
+    compareTable('Momentos para compartir', moments),
+    comments.length > 0 ? `<h3>${translate('Comentarios del grupo')}</h3><ul class="group-comments">${comments.join('')}</ul>` : '',
+  ].join('');
+}
+
+function compareSummary(options) {
+  const respondents = people.filter(name => answers[name]);
+  const votes = options.map(([label, matches]) => [
+    label, respondents.filter(name => matches(answers[name])),
+  ]);
+  const agreed = votes.filter(([, selected]) => selected.length === respondents.length && selected.length > 1);
+  const mixed = votes.filter(([, selected]) => selected.length > 0 && selected.length < respondents.length);
+  const list = (title, rows, emptyText) => `<div><h3>${translate(title)}</h3>${rows.length
+    ? `<ul>${rows.map(([label, selected]) =>
+      `<li><strong>${esc(label)}</strong> · ${selected.join(', ')}</li>`).join('')}</ul>`
+    : `<p>${translate(emptyText)}</p>`}</div>`;
+
+  return `<div class="compare-summary"><p><strong>${translate('{count} de {total} personas respondieron', { count: respondents.length, total: people.length })}</strong></p>
+    ${respondents.length >= 2 ? `<div class="compare-summary-grid">
+      ${list('Coincidencias entre quienes respondieron', agreed, 'Todavía no hay opciones en común.')}
+      ${list('Preferencias diferentes', mixed, 'Todavía no hay diferencias.')}
+    </div>` : `<p>${translate('Las coincidencias y diferencias aparecen cuando responden al menos dos personas.')}</p>`}
+  </div>`;
+}
+
+async function sharedRequest(name, accessCode, answer = null) {
+  const response = await fetch(new URL('/rest/v1/rpc/ilha_grande_poll', config.supabaseUrl), {
+    method: 'POST',
+    headers: { apikey: config.publishableKey, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_person: name, p_code: accessCode, p_answer: answer }),
+  });
+  if (response.status === 401 || response.status === 403) {
+    throw new Error('No se pudo validar el acceso. Revisa el código o inténtalo más tarde.');
+  }
+  if (!response.ok) throw new Error('No se pudo conectar con las respuestas compartidas. Inténtalo de nuevo.');
+  return response.json();
+}
+
+function showStatus(message) {
+  statusMessage = message;
+  $('#saved').textContent = translate(message);
+}
+
+$('#person').addEventListener('change', event => {
+  person = event.target.value;
+  code = '';
+  $('#code').value = '';
+  $('#questions').hidden = true;
+  $('#hint').hidden = Boolean(person);
+  $('#access').hidden = !online || !person;
+  showStatus('');
+  if (person && !online) openSurvey();
+  renderComparison();
+});
+
+async function withProfileLocked(work) {
+  const controls = ['#person', '#code', '#access button', '#submit-answer', '#refresh'];
+  controls.forEach(selector => { $(selector).disabled = true; });
+  try {
+    await work();
+  } catch (error) {
+    showStatus(error.message);
+  } finally {
+    controls.forEach(selector => { $(selector).disabled = false; });
+  }
+}
+
+$('#access').addEventListener('submit', event => {
+  event.preventDefault();
+  withProfileLocked(async () => {
+    const candidate = $('#code').value.trim();
+    showStatus('Abriendo las respuestas…');
+    answers = await sharedRequest(person, candidate);
+    code = candidate;
+    $('#code').value = '';
+    openSurvey();
+    renderComparison();
+    showStatus('');
+  });
+});
+
+$('#questions').addEventListener('change', event => {
+  if (event.target.matches('input, textarea')) showStatus('Cambios sin guardar.');
+});
+$('#notes').addEventListener('input', () => showStatus('Cambios sin guardar.'));
+
+$('#submit-answer').addEventListener('click', () => {
+  const selected = name => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(input => input.value);
+  const answer = {
+    trips: selected('trips'),
+    meals: selected('meals'),
+    days: Object.fromEntries(days.map(([id]) => [id, selected('day-' + id)])),
+    notes: $('#notes').value.trim(),
+  };
+  withProfileLocked(async () => {
+    if (online) {
+      showStatus('Guardando la respuesta…');
+      answers = await sharedRequest(person, code, answer);
+    } else {
+      const updated = { ...readLocalAnswers(), [person]: answer };
+      localStorage.setItem(storageKey, JSON.stringify(updated));
+      answers = updated;
+    }
+    renderComparison();
+    showStatus(online ? 'Tu respuesta ya está visible para el grupo.' : 'Respuesta guardada en este navegador.');
+  });
+});
+
+$('#refresh').addEventListener('click', () => withProfileLocked(async () => {
+  answers = await sharedRequest(person, code);
+  renderComparison();
+  showStatus('Respuestas del grupo actualizadas.');
+}));
+
+$('#export').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify({ version: 2, respuestas: answers }, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'ilha-grande-respuestas.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+$('#notes').maxLength = 1000;
+if (online) $('#storage-note').textContent = 'Al guardar, tus preferencias y comentarios quedan visibles para el grupo.';
+const pageTranslations = collectPageTranslations();
+
+function renderLanguage() {
+  document.documentElement.lang = language;
+  document.title = translate('Ilha Grande · Nuestro viaje');
+  $('#language').value = language;
+  pageTranslations.forEach(update => update());
+  $('#questions').querySelectorAll('[data-label]').forEach(element => {
+    element.textContent = translate(element.dataset.label);
+  });
+  showStatus(statusMessage);
+  renderCards($('[data-filter].active').dataset.filter);
+  renderComparison();
+}
+
+$('#language').addEventListener('change', event => {
+  language = event.target.value;
+  try {
+    localStorage.setItem('ilha-grande-language', language);
+  } catch {
+    // The preference still applies for this visit.
+  }
+  renderLanguage();
+});
+renderLanguage();
