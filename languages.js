@@ -174,8 +174,8 @@ Aún no coinciden dos interesados en un horario. Elige uno para proponerlo al gr
 Invitación copiada.|Convite copiado.|Invitation copied.
 Seleccioné el texto para que puedas copiarlo.|O texto está selecionado para você copiar.|The message is selected so you can copy it.
 Destacado|Destaque|Top pick
-Día 30 · 10:00–17:00 aprox.|Dia 30 · 10h–17h aprox.|Day 30 · approximately 10:00–17:00
-Caipirinha Tour previsto para el día 30, de 10:00 a 17:00 aproximadamente.|Caipirinha Tour previsto para o dia 30, das 10h às 17h aproximadamente.|Caipirinha Tour planned for day 30, approximately 10:00 to 17:00.
+Día 30 · 11:00–18:00 aprox.|Dia 30 · 11h–18h aprox.|Day 30 · approximately 11:00–18:00
+Caipirinha Tour previsto para el día 30, de 11:00 a 18:00 aproximadamente.|Caipirinha Tour previsto para o dia 30, das 11h às 18h aproximadamente.|Caipirinha Tour planned for day 30, approximately 11:00 to 18:00.
 Paseo en escuna con Abraão Tour. Praia do Amor (30 min), Praia de Fora (60 min, almuerzo aparte) y Lagoa Azul (60 min).|Passeio de escuna com a Abraão Tour. Praia do Amor (30 min), Praia de Fora (60 min, almoço à parte) e Lagoa Azul (60 min).|Schooner tour with Abraão Tour. Praia do Amor (30 min), Praia de Fora (60 min, lunch extra), and Lagoa Azul (60 min).
 El folleto indica 11:30–17:30. Confirma el embarque con Abraão Tour.|O folheto indica 11h30–17h30. Confirme o embarque com a Abraão Tour.|The flyer lists 11:30–17:30. Confirm boarding with Abraão Tour.
 Este paseo ya tiene un horario previsto.|Este passeio já tem horário previsto.|This tour already has a planned time.
