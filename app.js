@@ -153,14 +153,22 @@ function sharedDaysRecap() {
   }));
   const best = Math.max(...scores.map(day => day.score));
   const worst = Math.min(...scores.map(day => day.score));
-  const names = score => choiceNames(scores.filter(day => day.score === score).map(day => day.label));
+  const sticker = (tone, icon, title, score, joke) => `<article class="day-sticker ${tone}">
+    <span class="day-sticker-icon" aria-hidden="true">${icon}</span>
+    <h4>${translate(title)}</h4>
+    <ul class="day-sticker-dates">${scores.filter(day => day.score === score)
+      .map(day => `<li>${esc(day.label)}</li>`).join('')}</ul>
+    <p>${translate(joke)}</p>
+  </article>`;
   return `<section class="chart-card day-recap">
     <h3>${translate('Días para compartir')}</h3>
     <p>${translate('Contamos las parejas que coinciden en cada horario del día.')}</p>
     ${best === worst
       ? `<p>${translate(best ? 'Todos los días empataron. Hasta el calendario pidió un desempate.' : 'Todavía no hay horarios en común. La isla ya cuenta con más vida social que este calendario.')}</p>`
-      : `<p><strong>${translate('Más coincidencias')}: ${esc(names(best))}</strong> · ${translate('Milagro: el grupo consiguió ponerse de acuerdo.')}</p>
-         <p><strong>${translate('Menos coincidencias')}: ${esc(names(worst))}</strong> · ${translate('Ese día el plan grupal se tomó vacaciones.')}</p>`}
+      : `<div class="day-stickers">
+         ${sticker('day-sticker-best', '☀', 'Más coincidencias', best, 'Milagro: el grupo consiguió ponerse de acuerdo.')}
+         ${sticker('day-sticker-quiet', '☾', 'Menos coincidencias', worst, 'Ese día el plan grupal se tomó vacaciones.')}
+       </div>`}
   </section>`;
 }
 
