@@ -175,6 +175,11 @@ Invitación copiada.|Convite copiado.|Invitation copied.
 Seleccioné el texto para que puedas copiarlo.|O texto está selecionado para você copiar.|The message is selected so you can copy it.
 Destacado|Destaque|Top pick
 Día 30 · 11:00–18:00 aprox.|Dia 30 · 11h–18h aprox.|Day 30 · approximately 11:00–18:00
+PAGADO · PLAN FIJO|PAGO · PLANO CONFIRMADO|PAID · CONFIRMED PLAN
+Pagado y confirmado para los cuatro|Pago e confirmado para os quatro|Paid and confirmed for all four
+Caipirinha Tour del día 30, de 11:00 a 18:00 aproximadamente. Pagado y confirmado para los cuatro.|Caipirinha Tour do dia 30, das 11h às 18h aproximadamente. Pago e confirmado para os quatro.|Caipirinha Tour on day 30, approximately 11:00 to 18:00. Paid and confirmed for all four.
+Elige un plan confirmado o un paseo con al menos dos votos.|Escolha um plano confirmado ou um passeio com pelo menos dois votos.|Choose a confirmed plan or an activity with at least two votes.
+¡Nos vemos para {trip}! {schedule} Ya está pagado y confirmado para los cuatro.|Nos vemos no {trip}! {schedule} Já está pago e confirmado para os quatro.|See you at the {trip}! {schedule} It's paid and confirmed for all four.
 Caipirinha Tour previsto para el día 30, de 11:00 a 18:00 aproximadamente.|Caipirinha Tour previsto para o dia 30, das 11h às 18h aproximadamente.|Caipirinha Tour planned for day 30, approximately 11:00 to 18:00.
 Paseo en escuna con Abraão Tour. Praia do Amor (30 min), Praia de Fora (60 min, almuerzo aparte) y Lagoa Azul (60 min).|Passeio de escuna com a Abraão Tour. Praia do Amor (30 min), Praia de Fora (60 min, almoço à parte) e Lagoa Azul (60 min).|Schooner tour with Abraão Tour. Praia do Amor (30 min), Praia de Fora (60 min, lunch extra), and Lagoa Azul (60 min).
 El folleto indica 11:30–17:30. Confirma el embarque con Abraão Tour.|O folheto indica 11h30–17h30. Confirme o embarque com a Abraão Tour.|The flyer lists 11:30–17:30. Confirm boarding with Abraão Tour.

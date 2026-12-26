@@ -1,6 +1,6 @@
 const photo=(name)=>`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(name)}?width=900`;
 const plans=[
-{id:'caipirinha',name:'Caipirinha Tour',type:'pago',tag:'EN BARCO · PAGO',image:photo('Lagoa Azul, Ilha Grande.jpg'),schedule:'Día 30 · 11:00–18:00 aprox.',desc:'Paseo en escuna con Abraão Tour. Praia do Amor (30 min), Praia de Fora (60 min, almuerzo aparte) y Lagoa Azul (60 min).',route:'Vila do Abraão → Praia do Amor → Praia de Fora → Lagoa Azul → Vila do Abraão',source:'https://abraaotour.com.br/angra-dos-reis/ilha-grande/caipirinha-tour/'},
+{id:'caipirinha',name:'Caipirinha Tour',type:'pago',tag:'PAGADO · PLAN FIJO',fixed:true,image:photo('Lagoa Azul, Ilha Grande.jpg'),schedule:'Día 30 · 11:00–18:00 aprox.',desc:'Paseo en escuna con Abraão Tour. Praia do Amor (30 min), Praia de Fora (60 min, almuerzo aparte) y Lagoa Azul (60 min).',route:'Vila do Abraão → Praia do Amor → Praia de Fora → Lagoa Azul → Vila do Abraão',source:'https://abraaotour.com.br/angra-dos-reis/ilha-grande/caipirinha-tour/'},
 {id:'guaxuma',name:'Praia da Guaxuma',type:'gratis',tag:'A PIE · GRATIS',image:photo('IlhaGrande-Abraao3.jpg'),desc:'Una caminata por la costa de Abraão. Desde Praia da Crena, Guaxuma queda a unos 4–5 minutos a pie.',route:'Vila do Abraão → Praia da Júlia → sector de Praia da Crena → Guaxuma',source:'https://www.ilhagrande.com.br/praias/enseada-do-abraao/praia-da-guaxuma/'},
 {id:'aventureiro',name:'Praia do Aventureiro',type:'pago',tag:'EN BARCO · PAGO',image:photo('Praia do Aventureiro em Ilha Grande.jpg'),desc:'La playa del cocotero inclinado. Confirma que la Volta à Ilha haga parada y consulta el acceso a la reserva. La trilha T09 sale de Provetá.',route:'Desde Abraão en barco · confirma acceso, parada y precio',source:'https://visite.angra.rj.gov.br/acesso-a-vila-do-aventureiro'},
 {id:'mirante',name:'Mirante da Praia Preta',type:'gratis',tag:'A PIE · GRATIS',image:photo('View Ilha Grande.JPG'),desc:'Una caminata corta desde Abraão para ver la ensenada desde el mirador.',route:'Vila do Abraão → Mirante da Praia Preta (T01)',source:'https://www.ilhagrande.com.br/atrativos/atividades/trilhas-da-ilha-grande/trilha-t01-circuito-na-vila-do-abraao/'},
@@ -85,7 +85,7 @@ function choices(items, selected, kind) {
 
 function openSurvey() {
   const draft = answers[person] ?? { trips: [], meals: [], days: {}, notes: '' };
-  $('#trip-choices').innerHTML = choices(plans.map(plan => [plan.id, plan.name]), draft.trips, 'trips');
+  $('#trip-choices').innerHTML = choices(plans.filter(plan => !plan.fixed).map(plan => [plan.id, plan.name]), draft.trips, 'trips');
   $('#meal-choices').innerHTML = choices(meals.map(meal => [meal, meal]), draft.meals, 'meals');
   $('#days').innerHTML = days.map(([id, label]) => `<fieldset class="day">
     <legend class="day-head" data-label="${esc(label)}">${esc(translate(label))}</legend>
@@ -119,12 +119,17 @@ function renderComparison() {
   }
   const comments = people.filter(name => answers[name]?.notes?.trim()).map(name =>
     `<li><strong>${name}</strong> · ${esc(answers[name].notes)}</li>`);
-  const trips = plans.map(plan => [translate(plan.name), answer => answer.trips.includes(plan.id)]);
+  const trips = plans.filter(plan => !plan.fixed).map(plan => [translate(plan.name), answer => answer.trips.includes(plan.id)]);
   const mealOptions = meals.map(meal => [translate(meal), answer => answer.meals.includes(meal)]);
   const moments = days.flatMap(([id, label]) =>
     slots.map(slot => [`${translate(label)} · ${translate(slot)}`, answer => answer.days[id]?.includes(slot)]));
   if (!answers[chartPerson]) chartPerson = '';
   $('#comparison').innerHTML = [
+    ...plans.filter(plan => plan.fixed).map(plan => `<section class="chart-card day-recap">
+      <h3>${esc(plan.name)}</h3>
+      <p><strong>${translate('Pagado y confirmado para los cuatro')}</strong> · ${esc(translate(plan.schedule))}</p>
+      <p>${esc(choiceNames(people))}</p>
+    </section>`),
     sharedDaysRecap(),
     renderCharts(),
     compareSummary([...trips, ...mealOptions, ...moments]),
@@ -175,10 +180,10 @@ function sharedDaysRecap() {
 }
 
 function invitationForm() {
-  const eligible = plans.filter(plan => tripVoters(plan.id).length >= 2);
+  const eligible = plans.filter(plan => plan.fixed || tripVoters(plan.id).length >= 2);
   return `<section class="chart-card trip-invitation">
     <h3>${translate('Preparar invitación')}</h3>
-    ${eligible.length ? `<p>${translate('Elige un paseo con al menos dos votos. Puedes ajustar la propuesta antes de compartirla.')}</p>
+    ${eligible.length ? `<p>${translate('Elige un plan confirmado o un paseo con al menos dos votos.')}</p>
       <label for="invite-trip">${translate('Paseo para la invitación')}</label>
       <select id="invite-trip">${eligible.map(plan => `<option value="${plan.id}">${esc(translate(plan.name))}</option>`).join('')}</select>
       <label for="invite-slot">${translate('Día y momento propuestos')}</label>
@@ -206,7 +211,7 @@ function connectInvitation() {
     const plan = plans.find(item => item.id === trip.value);
     const option = schedule[Number(moment.value)];
     message.value = plan.schedule
-      ? translate('¿Vamos a {trip}? {schedule} ¿Quién se apunta?', { trip: translate(plan.name), schedule: translate(plan.schedule) })
+      ? translate('¡Nos vemos para {trip}! {schedule} Ya está pagado y confirmado para los cuatro.', { trip: translate(plan.name), schedule: translate(plan.schedule) })
       : translate('¿Vamos a {trip}? Propongo el {day}, en el horario de {slot}. ¿Quién se apunta?', {
       trip: translate(plan.name), day: option.day, slot: option.slot,
     });
