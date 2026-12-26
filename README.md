@@ -30,3 +30,5 @@ Los mapas usan teselas de [OpenStreetMap](https://www.openstreetmap.org/copyrigh
 Fotos de los nuevos paseos: [Cachoeira da Feiticeira](https://commons.wikimedia.org/wiki/File:Cachoeira_da_Feiticeira_-_Ilha_Grande.JPG), Misstetei, CC BY-SA 3.0; [Ilhas Botinas](https://commons.wikimedia.org/wiki/File:Ilha_Botinas_(32200318795).jpg), Diogo Rodrigues Gonçalves, CC BY 2.0. Las fotos se muestran recortadas en las tarjetas. La foto de Lagoa Azul ilustra una parada del paseo de la gruta.
 
 La foto de [Praia do Aventureiro](https://commons.wikimedia.org/wiki/File:Praia_do_Aventureiro_em_Ilha_Grande.jpg) es de Paulodcwiki, CC BY-SA 3.0. Se muestra recortada en la tarjeta. La foto de la tarjeta de Guaxuma ilustra la ensenada de Abraão.
+
+Para cambiar el acceso temporalmente, usa `update ilha_grande_private.group_access set require_code = true where singleton;` en Supabase y cambia `requireGroupCode` a `true` en `config.js`. Con ambos valores en `false`, las respuestas y la edición de perfiles están abiertas a quien tenga el enlace.

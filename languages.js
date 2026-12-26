@@ -38,6 +38,7 @@ Cuéntanos qué te entusiasma y cuándo te gustaría compartir. Puedes volver a 
 Un espacio para los cuatro|Um espaço para nós quatro|A space for the four of us
 Las respuestas se guardan en este navegador.|As respostas ficam salvas neste navegador.|Answers are saved in this browser.
 Al guardar, tus preferencias y comentarios quedan visibles para el grupo.|Ao salvar, suas preferências e comentários ficam visíveis para o grupo.|When you save, your preferences and comments are visible to the group.
+Cualquiera con el enlace puede ver las respuestas y editar un perfil.|Qualquer pessoa com o link pode ver as respostas e editar um perfil.|Anyone with the link can see the answers and edit a profile.
 TU ENCUESTA|SUA PESQUISA|YOUR SURVEY
 Hagamos planes|Vamos planejar|Let's make plans
 ¿Quién está respondiendo?|Quem está respondendo?|Who's answering?

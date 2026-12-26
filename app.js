@@ -54,6 +54,7 @@ const days = [
 const storageKey = 'ilha-grande-respuestas-v2';
 const config = window.tripConfig;
 const online = Boolean(config?.supabaseUrl && config?.publishableKey);
+const requireCode = config?.requireGroupCode !== false;
 let answers = online ? {} : readLocalAnswers();
 let person = '';
 let code = '';
@@ -105,11 +106,12 @@ function compareTable(title, rows) {
 }
 
 function renderComparison() {
-  $('#refresh').hidden = !online || !code;
+  const canRead = !requireCode || Boolean(code);
+  $('#refresh').hidden = !online || !canRead;
   $('#comparison-note').textContent = translate(online
-    ? (code ? 'Compara las respuestas guardadas por los cuatro.' : 'Elige tu perfil e introduce el código del grupo para ver las respuestas.')
+    ? (canRead ? 'Compara las respuestas guardadas por los cuatro.' : 'Elige tu perfil e introduce el código del grupo para ver las respuestas.')
     : 'Respuestas de este navegador. El guardado compartido está pendiente de activar.');
-  if (online && !code) {
+  if (online && !canRead) {
     $('#comparison').replaceChildren();
     return;
   }
@@ -271,9 +273,14 @@ $('#person').addEventListener('change', event => {
   $('#code').value = '';
   $('#questions').hidden = true;
   $('#hint').hidden = Boolean(person);
-  $('#access').hidden = !online || !person;
+  $('#access').hidden = !online || !person || !requireCode;
   showStatus('');
   if (person && !online) openSurvey();
+  if (person && online && !requireCode) withProfileLocked(async () => {
+    answers = await sharedRequest(person, '');
+    openSurvey();
+    renderComparison();
+  });
   renderComparison();
 });
 
@@ -331,7 +338,7 @@ $('#submit-answer').addEventListener('click', () => {
 });
 
 $('#refresh').addEventListener('click', () => withProfileLocked(async () => {
-  answers = await sharedRequest(person, code);
+  answers = await sharedRequest(person || people[0], code);
   renderComparison();
   showStatus('Respuestas del grupo actualizadas.');
 }));
@@ -347,7 +354,9 @@ $('#export').addEventListener('click', () => {
 });
 
 $('#notes').maxLength = 1000;
-if (online) $('#storage-note').textContent = 'Al guardar, tus preferencias y comentarios quedan visibles para el grupo.';
+if (online) $('#storage-note').textContent = requireCode
+  ? 'Al guardar, tus preferencias y comentarios quedan visibles para el grupo.'
+  : 'Cualquiera con el enlace puede ver las respuestas y editar un perfil.';
 const pageTranslations = collectPageTranslations();
 
 function renderLanguage() {
@@ -375,3 +384,4 @@ $('#language').addEventListener('change', event => {
   renderLanguage();
 });
 renderLanguage();
+if (online && !requireCode) $('#refresh').click();

@@ -21,6 +21,8 @@ create table if not exists ilha_grande_private.group_access (
 );
 
 alter table ilha_grande_private.group_access enable row level security;
+alter table ilha_grande_private.group_access
+  add column if not exists require_code boolean not null default true;
 revoke all on ilha_grande_private.group_access from public, anon, authenticated;
 
 insert into ilha_grande_private.group_access (singleton)
@@ -45,7 +47,7 @@ declare
 begin
   select exists (
     select 1 from ilha_grande_private.group_access
-    where access_code = pg_catalog.lower(pg_catalog.btrim(p_code))
+    where not require_code or access_code = pg_catalog.lower(pg_catalog.btrim(p_code))
   ) into has_group_access;
 
   if not exists (
