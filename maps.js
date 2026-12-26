@@ -6,6 +6,14 @@ const overviewPlaces = [
 ];
 
 const mapPlans = {
+  guaxuma: {
+    stops: ['Vila do Abraão', 'Praia da Júlia', 'Praia da Crena', 'Praia da Guaxuma'],
+    tracks: [['guaxuma', walkColor]],
+  },
+  aventureiro: {
+    stops: ['Vila do Abraão', 'Aventureiro'],
+    tracks: [],
+  },
   mirante: {
     stops: ['Vila do Abraão', 'Mirante da Praia Preta'],
     tracks: [['mirante', walkColor]],

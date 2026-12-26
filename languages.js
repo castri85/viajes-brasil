@@ -148,6 +148,10 @@ Gruta do Acaiá en lancha|Gruta do Acaiá de lancha|Gruta do Acaiá by speedboat
 Un paseo con paradas en las lagunas y en la gruta. El acceso a la gruta es estrecho y se cobra aparte. La foto muestra Lagoa Azul.|Um passeio com paradas nas lagoas e na gruta. O acesso à gruta é estreito e a entrada é cobrada à parte. A foto mostra a Lagoa Azul.|A boat tour with lagoon and cave stops. The cave entrance is narrow and admission costs extra. The photo shows Lagoa Azul.
 Un paseo de lancha por la bahía de Angra, con paradas para nadar y hacer snorkel.|Um passeio de lancha pela baía de Angra, com paradas para nadar e mergulhar com snorkel.|A speedboat tour of Angra Bay with stops for swimming and snorkeling.
 Desde Abraão · confirma el itinerario y el precio con el operador|Saída do Abraão · confirme o roteiro e o preço com a operadora|From Abraão · confirm the itinerary and price with the operator
+Una caminata por la costa de Abraão. Desde Praia da Crena, Guaxuma queda a unos 4–5 minutos a pie.|Uma caminhada pela costa do Abraão. Da Praia da Crena, são cerca de 4–5 minutos a pé até Guaxuma.|A walk along the Abraão coast. Guaxuma is about 4–5 minutes on foot from Praia da Crena.
+Vila do Abraão → Praia da Júlia → sector de Praia da Crena → Guaxuma|Vila do Abraão → Praia da Júlia → região da Praia da Crena → Guaxuma|Vila do Abraão → Praia da Júlia → Praia da Crena area → Guaxuma
+La playa del cocotero inclinado. Confirma que la Volta à Ilha haga parada y consulta el acceso a la reserva. La trilha T09 sale de Provetá.|A praia do coqueiro inclinado. Confirme a parada na Volta à Ilha e consulte as regras de acesso à reserva. A trilha T09 sai de Provetá.|The beach with the leaning palm. Confirm that the island tour stops there and check the reserve's access rules. Trail T09 starts in Provetá.
+Desde Abraão en barco · confirma acceso, parada y precio|De barco desde o Abraão · confirme o acesso, a parada e o preço|By boat from Abraão · confirm access, the stop and price
 `;
 
 const languages = ['es', 'pt-BR', 'en'];
