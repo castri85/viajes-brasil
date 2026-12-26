@@ -153,6 +153,27 @@ Una caminata por la costa de Abraão. Desde Praia da Crena, Guaxuma queda a unos
 Vila do Abraão → Praia da Júlia → sector de Praia da Crena → Guaxuma|Vila do Abraão → Praia da Júlia → região da Praia da Crena → Guaxuma|Vila do Abraão → Praia da Júlia → Praia da Crena area → Guaxuma
 La playa del cocotero inclinado. Confirma que la Volta à Ilha haga parada y consulta el acceso a la reserva. La trilha T09 sale de Provetá.|A praia do coqueiro inclinado. Confirme a parada na Volta à Ilha e consulte as regras de acesso à reserva. A trilha T09 sai de Provetá.|The beach with the leaning palm. Confirm that the island tour stops there and check the reserve's access rules. Trail T09 starts in Provetá.
 Desde Abraão en barco · confirma acceso, parada y precio|De barco desde o Abraão · confirme o acesso, a parada e o preço|By boat from Abraão · confirm access, the stop and price
+Días para compartir|Dias para ficarmos juntos|Days together
+Contamos las parejas que coinciden en cada horario del día.|Contamos as duplas disponíveis em cada horário do dia.|We count pairs available at the same time each day.
+Todos los días empataron. Hasta el calendario pidió un desempate.|Todos os dias empataram. Até o calendário pediu um desempate.|Every day tied. Even the calendar asked for a tiebreaker.
+Todavía no hay horarios en común. La isla ya cuenta con más vida social que este calendario.|Ainda não há horários em comum. A ilha já tem mais vida social que este calendário.|No shared time slots yet. The island already has a better social life than this calendar.
+Más coincidencias|Mais coincidências|Most overlap
+Menos coincidencias|Menos coincidências|Least overlap
+Milagro: el grupo consiguió ponerse de acuerdo.|Milagre: o grupo conseguiu se organizar.|A miracle: the group managed to agree.
+Ese día el plan grupal se tomó vacaciones.|Nesse dia, o plano do grupo tirou férias.|The group plan took a day off.
+Preparar invitación|Preparar convite|Prepare an invitation
+Elige un paseo con al menos dos votos. Puedes ajustar la propuesta antes de compartirla.|Escolha um passeio com pelo menos dois votos. Você pode ajustar a proposta antes de compartilhá-la.|Choose an activity with at least two votes. You can adjust the suggested time before sharing.
+Paseo para la invitación|Passeio para o convite|Activity to invite people to
+Día y momento propuestos|Dia e horário propostos|Suggested day and time
+Mensaje de invitación|Mensagem do convite|Invitation message
+Copiar invitación|Copiar convite|Copy invitation
+La invitación se habilita cuando un paseo tiene al menos dos votos.|O convite fica disponível quando um passeio tem pelo menos dois votos.|Invitations are available once an activity has at least two votes.
+¿Vamos a {trip}? Propongo el {day}, en el horario de {slot}. ¿Quién se apunta?|Vamos para {trip}? Sugiro o dia {day}, no horário de {slot}. Quem topa?|Shall we do {trip}? I suggest {day}, during the {slot} slot. Who's in?
+Sugerencia según la disponibilidad de quienes votaron por el paseo.|Sugestão com base na disponibilidade de quem votou no passeio.|Suggested based on when the people who voted for this activity are available.
+Aún no coinciden dos interesados en un horario. Elige uno para proponerlo al grupo.|Ainda não há um horário em comum para duas pessoas interessadas. Escolha um para propor ao grupo.|No time slot works for two interested people yet. Pick one to propose to the group.
+Invitación copiada.|Convite copiado.|Invitation copied.
+Seleccioné el texto para que puedas copiarlo.|O texto está selecionado para você copiar.|The message is selected so you can copy it.
+Destacado|Destaque|Top pick
 `;
 
 const languages = ['es', 'pt-BR', 'en'];

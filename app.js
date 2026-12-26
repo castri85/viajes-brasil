@@ -123,6 +123,7 @@ function renderComparison() {
     slots.map(slot => [`${translate(label)} · ${translate(slot)}`, answer => answer.days[id]?.includes(slot)]));
   if (!answers[chartPerson]) chartPerson = '';
   $('#comparison').innerHTML = [
+    sharedDaysRecap(),
     renderCharts(),
     compareSummary([...trips, ...mealOptions, ...moments]),
     `<details class="result-tables"><summary>${translate('Ver tablas completas')}</summary>
@@ -130,12 +131,102 @@ function renderComparison() {
       ${compareTable('Comidas', mealOptions)}
       ${compareTable('Momentos para compartir', moments)}</details>`,
     comments.length > 0 ? `<h3>${translate('Comentarios del grupo')}</h3><ul class="group-comments">${comments.join('')}</ul>` : '',
+    invitationForm(),
   ].join('');
   $('#chart-person')?.addEventListener('change', event => {
     chartPerson = event.target.value;
     updateCharts(trips, mealOptions);
   });
   updateCharts(trips, mealOptions);
+  connectInvitation();
+}
+
+function sharedDaysRecap() {
+  const respondents = people.filter(name => answers[name]);
+  if (respondents.length < 2) return '';
+  const scores = days.map(([id, label]) => ({
+    label: translate(label),
+    score: slots.reduce((sum, slot) => {
+      const count = respondents.filter(name => answers[name].days[id]?.includes(slot)).length;
+      return sum + count * (count - 1) / 2;
+    }, 0),
+  }));
+  const best = Math.max(...scores.map(day => day.score));
+  const worst = Math.min(...scores.map(day => day.score));
+  const names = score => choiceNames(scores.filter(day => day.score === score).map(day => day.label));
+  return `<section class="chart-card day-recap">
+    <h3>${translate('Días para compartir')}</h3>
+    <p>${translate('Contamos las parejas que coinciden en cada horario del día.')}</p>
+    ${best === worst
+      ? `<p>${translate(best ? 'Todos los días empataron. Hasta el calendario pidió un desempate.' : 'Todavía no hay horarios en común. La isla ya cuenta con más vida social que este calendario.')}</p>`
+      : `<p><strong>${translate('Más coincidencias')}: ${esc(names(best))}</strong> · ${translate('Milagro: el grupo consiguió ponerse de acuerdo.')}</p>
+         <p><strong>${translate('Menos coincidencias')}: ${esc(names(worst))}</strong> · ${translate('Ese día el plan grupal se tomó vacaciones.')}</p>`}
+  </section>`;
+}
+
+function invitationForm() {
+  const eligible = plans.filter(plan => tripVoters(plan.id).length >= 2);
+  return `<section class="chart-card trip-invitation">
+    <h3>${translate('Preparar invitación')}</h3>
+    ${eligible.length ? `<p>${translate('Elige un paseo con al menos dos votos. Puedes ajustar la propuesta antes de compartirla.')}</p>
+      <label for="invite-trip">${translate('Paseo para la invitación')}</label>
+      <select id="invite-trip">${eligible.map(plan => `<option value="${plan.id}">${esc(translate(plan.name))}</option>`).join('')}</select>
+      <label for="invite-slot">${translate('Día y momento propuestos')}</label>
+      <select id="invite-slot"></select>
+      <p id="invite-note" role="status"></p>
+      <label for="invite-message">${translate('Mensaje de invitación')}</label>
+      <textarea id="invite-message" rows="4" readonly></textarea>
+      <button class="filter" id="invite-copy" type="button">${translate('Copiar invitación')}</button>
+      <p id="invite-status" role="status"></p>`
+      : `<p>${translate('La invitación se habilita cuando un paseo tiene al menos dos votos.')}</p>`}
+  </section>`;
+}
+
+function tripVoters(id) {
+  return people.filter(name => answers[name]?.trips.includes(id));
+}
+
+function connectInvitation() {
+  const trip = $('#invite-trip');
+  if (!trip) return;
+  const moment = $('#invite-slot');
+  const message = $('#invite-message');
+  let schedule = [];
+  const updateMessage = () => {
+    const plan = plans.find(item => item.id === trip.value);
+    const option = schedule[Number(moment.value)];
+    message.value = translate('¿Vamos a {trip}? Propongo el {day}, en el horario de {slot}. ¿Quién se apunta?', {
+      trip: translate(plan.name), day: option.day, slot: option.slot,
+    });
+    $('#invite-status').textContent = '';
+  };
+  const suggest = () => {
+    const voters = tripVoters(trip.value);
+    schedule = days.flatMap(([id, label]) => slots.map(slot => ({
+      day: translate(label), slot: translate(slot),
+      count: voters.filter(name => answers[name].days[id]?.includes(slot)).length,
+    })));
+    const best = Math.max(...schedule.map(option => option.count));
+    moment.innerHTML = schedule.map((option, index) =>
+      `<option value="${index}">${esc(option.day)} · ${esc(option.slot)} (${option.count}/${voters.length})</option>`).join('');
+    moment.selectedIndex = schedule.findIndex(option => option.count === best);
+    $('#invite-note').textContent = translate(best >= 2
+      ? 'Sugerencia según la disponibilidad de quienes votaron por el paseo.'
+      : 'Aún no coinciden dos interesados en un horario. Elige uno para proponerlo al grupo.');
+    updateMessage();
+  };
+  trip.addEventListener('change', suggest);
+  moment.addEventListener('change', updateMessage);
+  $('#invite-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(message.value);
+      $('#invite-status').textContent = translate('Invitación copiada.');
+    } catch {
+      message.select();
+      $('#invite-status').textContent = translate('Seleccioné el texto para que puedas copiarlo.');
+    }
+  });
+  suggest();
 }
 
 function renderCharts() {
@@ -171,9 +262,10 @@ function chartBars(title, rows, respondents) {
     <h3>${translate(title)}</h3>
     <div class="chart-bars">${ranked.map(([label, names]) => {
       const share = 100 * names.length / respondents.length;
-      return `<details class="chart-bar">
+      const highlighted = title === 'Paseos' && !chartPerson && names.length >= 3;
+      return `<details class="chart-bar${highlighted ? ' chart-bar-highlight' : ''}">
         <summary>
-          <span class="chart-bar-label">${esc(label)}</span>
+          <span class="chart-bar-label">${esc(label)} ${highlighted ? `<span class="chart-highlight-tag">${translate('Destacado')}</span>` : ''}</span>
           <strong class="chart-count">${names.length}/${respondents.length}</strong>
           <span class="chart-track" aria-hidden="true"><span style="width:${share}%"></span></span>
         </summary>

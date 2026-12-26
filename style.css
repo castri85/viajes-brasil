@@ -109,3 +109,12 @@ label,legend,.day-head,.filter{font-size:14px}
   .chart-heatmap th { font-size: 12px; }
   .heat-cell { font-size: 13px; }
 }
+
+.day-recap,.trip-invitation { margin: 0 0 20px; }
+.day-recap p:last-child { margin-bottom: 0; }
+.trip-invitation { margin-top: 24px; }
+.trip-invitation label { margin-top: 14px; }
+.trip-invitation select,.trip-invitation textarea { max-width: 620px; display: block; }
+#invite-copy { margin-top: 12px; }
+.chart-bar-highlight { --bar-fill: #14654f; background: #edf6df; }
+.chart-highlight-tag { display:inline-block; padding:2px 7px; margin-left:4px; border-radius:16px; background:#d5ebba; font-size:11px; font-weight:700; }
