@@ -1,5 +1,6 @@
 const photo=(name)=>`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(name)}?width=900`;
 const plans=[
+{id:'caipirinha',name:'Caipirinha Tour',type:'pago',tag:'EN BARCO · PAGO',image:photo('Lagoa Azul, Ilha Grande.jpg'),schedule:'Día 30 · 10:00–17:00 aprox.',desc:'Paseo en escuna con Abraão Tour. Praia do Amor (30 min), Praia de Fora (60 min, almuerzo aparte) y Lagoa Azul (60 min).',route:'Vila do Abraão → Praia do Amor → Praia de Fora → Lagoa Azul → Vila do Abraão',source:'https://abraaotour.com.br/angra-dos-reis/ilha-grande/caipirinha-tour/'},
 {id:'guaxuma',name:'Praia da Guaxuma',type:'gratis',tag:'A PIE · GRATIS',image:photo('IlhaGrande-Abraao3.jpg'),desc:'Una caminata por la costa de Abraão. Desde Praia da Crena, Guaxuma queda a unos 4–5 minutos a pie.',route:'Vila do Abraão → Praia da Júlia → sector de Praia da Crena → Guaxuma',source:'https://www.ilhagrande.com.br/praias/enseada-do-abraao/praia-da-guaxuma/'},
 {id:'aventureiro',name:'Praia do Aventureiro',type:'pago',tag:'EN BARCO · PAGO',image:photo('Praia do Aventureiro em Ilha Grande.jpg'),desc:'La playa del cocotero inclinado. Confirma que la Volta à Ilha haga parada y consulta el acceso a la reserva. La trilha T09 sale de Provetá.',route:'Desde Abraão en barco · confirma acceso, parada y precio',source:'https://visite.angra.rj.gov.br/acesso-a-vila-do-aventureiro'},
 {id:'mirante',name:'Mirante da Praia Preta',type:'gratis',tag:'A PIE · GRATIS',image:photo('View Ilha Grande.JPG'),desc:'Una caminata corta desde Abraão para ver la ensenada desde el mirador.',route:'Vila do Abraão → Mirante da Praia Preta (T01)',source:'https://www.ilhagrande.com.br/atrativos/atividades/trilhas-da-ilha-grande/trilha-t01-circuito-na-vila-do-abraao/'},
@@ -27,6 +28,7 @@ function renderCards(filter = 'todos') {
     </div>
     <div class="card-body">
       <h3>${esc(translate(plan.name))}</h3><p>${esc(translate(plan.desc))}</p>
+      ${plan.schedule ? `<p><strong>${esc(translate(plan.schedule))}</strong><br>${translate('El folleto indica 11:30–17:30. Confirma el embarque con Abraão Tour.')}</p>` : ''}
       <div class="route"><b>${translate(plan.type === 'gratis' ? 'Ruta orientativa' : 'Detalles')}</b>${esc(translate(plan.route))}</div>
       <div class="card-links">
         <a href="${plan.source}" target="_blank" rel="noopener noreferrer">${translate('Más información ↗')}</a>
@@ -203,13 +205,24 @@ function connectInvitation() {
   const updateMessage = () => {
     const plan = plans.find(item => item.id === trip.value);
     const option = schedule[Number(moment.value)];
-    message.value = translate('¿Vamos a {trip}? Propongo el {day}, en el horario de {slot}. ¿Quién se apunta?', {
+    message.value = plan.schedule
+      ? translate('¿Vamos a {trip}? {schedule} ¿Quién se apunta?', { trip: translate(plan.name), schedule: translate(plan.schedule) })
+      : translate('¿Vamos a {trip}? Propongo el {day}, en el horario de {slot}. ¿Quién se apunta?', {
       trip: translate(plan.name), day: option.day, slot: option.slot,
     });
     $('#invite-status').textContent = '';
   };
   const suggest = () => {
     const voters = tripVoters(trip.value);
+    const planned = plans.find(plan => plan.id === trip.value)?.schedule;
+    if (planned) {
+      moment.innerHTML = `<option value="0">${esc(translate(planned))}</option>`;
+      moment.disabled = true;
+      $('#invite-note').textContent = translate('Este paseo ya tiene un horario previsto.');
+      updateMessage();
+      return;
+    }
+    moment.disabled = false;
     schedule = days.flatMap(([id, label]) => slots.map(slot => ({
       day: translate(label), slot: translate(slot),
       count: voters.filter(name => answers[name].days[id]?.includes(slot)).length,

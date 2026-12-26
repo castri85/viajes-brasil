@@ -6,6 +6,10 @@ const overviewPlaces = [
 ];
 
 const mapPlans = {
+  caipirinha: {
+    stops: ['Vila do Abraão', 'Praia do Amor', 'Praia de Fora', 'Lagoa Azul', 'Vila do Abraão'],
+    tracks: [],
+  },
   guaxuma: {
     stops: ['Vila do Abraão', 'Praia da Júlia', 'Praia da Crena', 'Praia da Guaxuma'],
     tracks: [['guaxuma', walkColor]],

@@ -69,6 +69,8 @@ const islandGeography = {
     -23.16662,
     -44.13881
   ],
+  "Praia do Amor": [-23.10463, -44.20260],
+  "Praia de Fora": [-23.11316, -44.20480],
   "Lagoa Azul": [
     -23.08521,
     -44.24003
